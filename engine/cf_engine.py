@@ -12,11 +12,16 @@ from engine.knowledge_base import RULES, INTELLIGENCE_TYPES
 
 def likert_to_cf_user(score: int) -> float:
     """
-    Konversi skor Likert 1-5 ke nilai CF pengguna (MB - Measure of Belief).
-    Skala: 1=sangat tidak setuju, 5=sangat setuju
+    Konversi skor Likert 1-5 ke nilai CF pengguna.
+    Menggunakan skala konservatif agar skor netral (3) tidak menghasilkan
+    akumulasi CF yang terlalu tinggi.
+
+    Skala: 1=0.0, 2=0.0, 3=0.1, 4=0.5, 5=1.0
+    Hanya Likert 4-5 yang memberikan evidence signifikan.
     """
-    mapping = {1: 0.0, 2: 0.2, 3: 0.4, 4: 0.6, 5: 0.8}
-    return mapping.get(score, 0.0)
+    score = max(1, min(5, score))
+    mapping = {1: 0.0, 2: 0.0, 3: 0.1, 4: 0.5, 5: 1.0}
+    return mapping[score]
 
 
 def combine_cf(cf1: float, cf2: float) -> float:
@@ -54,19 +59,32 @@ def calculate_cf_score(tk_code: str, answers: dict[str, int]) -> float:
 
 def run_inference(answers: dict[str, int]) -> dict[str, float]:
     """
-    Jalankan inferensi CF untuk semua tipe kecerdasan.
+    Jalankan inferensi CF untuk semua tipe kecerdasan, dengan normalisasi
+    terhadap skor maksimum teoritis (semua Likert=5).
 
-    Args:
-        answers: dict {rule_id: likert_score} untuk semua rule
+    Normalisasi dilakukan agar skor mencerminkan dominasi relatif antar tipe,
+    bukan nilai absolut yang selalu mendekati 1.0 akibat akumulasi CF.
 
     Returns:
-        dict {tk_code: cf_score} diurutkan dari tertinggi
+        dict {tk_code: cf_normalized} diurutkan dari tertinggi, rentang [0.0, 1.0]
     """
-    scores = {}
-    for tk_code in RULES:
-        scores[tk_code] = calculate_cf_score(tk_code, answers)
+    # Hitung skor aktual
+    raw_scores = {tk_code: calculate_cf_score(tk_code, answers) for tk_code in RULES}
 
-    return dict(sorted(scores.items(), key=lambda x: x[1], reverse=True))
+    # Hitung skor maksimum teoritis (semua Likert=5 → CF_user=1.0)
+    max_answers = {r["id"]: 5 for rules in RULES.values() for r in rules}
+    max_scores = {tk_code: calculate_cf_score(tk_code, max_answers) for tk_code in RULES}
+
+    # Normalisasi: skor_aktual / skor_maksimum
+    normalized = {}
+    for tk_code in RULES:
+        max_val = max_scores[tk_code]
+        if max_val > 0:
+            normalized[tk_code] = round(raw_scores[tk_code] / max_val, 4)
+        else:
+            normalized[tk_code] = 0.0
+
+    return dict(sorted(normalized.items(), key=lambda x: x[1], reverse=True))
 
 
 def get_dominant_intelligences(scores: dict[str, float], top_n: int = 3) -> list[dict]:

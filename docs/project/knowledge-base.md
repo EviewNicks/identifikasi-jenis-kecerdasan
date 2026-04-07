@@ -41,18 +41,18 @@ Formula kombinasi CF (sequential):
 
 > Catatan: Indikator Jurnal 1 (anak usia dini) tidak digunakan karena tidak relevan untuk mahasiswa.
 
-| Kode Rule | Pernyataan Kuesioner (Skala Likert 1–5)         | Sumber Jurnal         | CF   |
-|-----------|-------------------------------------------------|-----------------------|------|
-| TK01-R01  | Saya suka membaca buku atau artikel             | J2_C2, J3_P60, J5_P5  | 0.8  |
-| TK01-R02  | Saya suka bercerita atau berbicara kepada orang lain | J2_C1, J5_P7     | 0.6  |
-| TK01-R03  | Saya mudah mengarang atau menulis cerita/puisi  | J3_P06, J5_P3         | 0.6  |
-| TK01-R04  | Saya suka mempelajari kata-kata atau bahasa baru | J3_P52, J5_P6, J4_C006 | 0.8 |
-| TK01-R05  | Saya mudah memahami dan mengingat kata-kata baru | J5_P8, J4_C005       | 0.6  |
-| TK01-R06  | Saya suka diskusi atau debat                    | J3_P33                | 0.4  |
-| TK01-R07  | Saya memperhatikan cara orang lain menggunakan kata | J3_P08            | 0.4  |
-| TK01-R08  | Saya suka teka-teki kata atau permainan bahasa  | J3_P09, J4_C006       | 0.6  |
-| TK01-R09  | Saya mudah mengingat kutipan atau lirik         | J3_P23                | 0.4  |
-| TK01-R10  | Saya menyukai pelajaran bahasa                  | J3_P31, J5_P1, J5_P4  | 0.8  |
+| Kode Rule | Pernyataan Kuesioner (Skala Likert 1–5)              | Sumber Jurnal          | CF  |
+| -----------| ------------------------------------------------------| ------------------------| -----|
+| TK01-R01  | Saya suka membaca buku atau artikel                  | J2_C2, J3_P60, J5_P5   | 0.8 |
+| TK01-R02  | Saya suka bercerita atau berbicara kepada orang lain | J2_C1, J5_P7           | 0.6 |
+| TK01-R03  | Saya mudah mengarang atau menulis cerita/puisi       | J3_P06, J5_P3          | 0.6 |
+| TK01-R04  | Saya suka mempelajari kata-kata atau bahasa baru     | J3_P52, J5_P6, J4_C006 | 0.8 |
+| TK01-R05  | Saya mudah memahami dan mengingat kata-kata baru     | J5_P8, J4_C005         | 0.6 |
+| TK01-R06  | Saya suka diskusi atau debat                         | J3_P33                 | 0.4 |
+| TK01-R07  | Saya memperhatikan cara orang lain menggunakan kata  | J3_P08                 | 0.4 |
+| TK01-R08  | Saya suka teka-teki kata atau permainan bahasa       | J3_P09, J4_C006        | 0.6 |
+| TK01-R09  | Saya mudah mengingat kutipan atau lirik              | J3_P23                 | 0.4 |
+| TK01-R10  | Saya menyukai pelajaran bahasa                       | J3_P31, J5_P1, J5_P4   | 0.8 |
 
 ---
 
@@ -60,18 +60,18 @@ Formula kombinasi CF (sequential):
 
 > Catatan: Indikator Jurnal 1 (anak usia dini) tidak digunakan karena tidak relevan untuk mahasiswa.
 
-| Kode Rule | Pernyataan Kuesioner (Skala Likert 1–5)              | Sumber Jurnal          | CF   |
-|-----------|------------------------------------------------------|------------------------|------|
-| TK02-R01  | Saya suka matematika atau berhitung                  | J2_C6, J3_P54, J5_P9   | 0.8  |
-| TK02-R02  | Saya menyukai pelajaran sains atau IPA               | J5_P10, J5_P16         | 0.6  |
-| TK02-R03  | Saya suka permainan logika atau strategi             | J2_C5, J3_P11, J4_C003 | 0.8  |
-| TK02-R04  | Saya mudah melakukan perhitungan di kepala           | J3_P29, J3_P49, J5_P15 | 0.8  |
-| TK02-R05  | Saya mudah mengingat angka atau statistik            | J3_P40, J5_P11         | 0.6  |
-| TK02-R06  | Saya suka sesuatu yang sistematis dan teratur        | J3_P20, J3_P10         | 0.6  |
-| TK02-R07  | Saya sering mengajukan pertanyaan sebab-akibat       | J4_C004                | 0.4  |
-| TK02-R08  | Saya senang bekerja dengan data atau angka           | J5_P12                 | 0.4  |
-| TK02-R09  | Saya tertarik mempelajari komputer atau pemrograman  | J5_P13                 | 0.4  |
-| TK02-R10  | Saya berpikir dengan mempertimbangkan konsekuensi    | J3_P32                 | 0.4  |
+| Kode Rule | Pernyataan Kuesioner (Skala Likert 1–5)             | Sumber Jurnal          | CF  |
+| -----------| -----------------------------------------------------| ------------------------| -----|
+| TK02-R01  | Saya suka matematika atau berhitung                 | J2_C6, J3_P54, J5_P9   | 0.8 |
+| TK02-R02  | Saya menyukai pelajaran sains atau IPA              | J5_P10, J5_P16         | 0.6 |
+| TK02-R03  | Saya suka permainan logika atau strategi            | J2_C5, J3_P11, J4_C003 | 0.8 |
+| TK02-R04  | Saya mudah melakukan perhitungan di kepala          | J3_P29, J3_P49, J5_P15 | 0.8 |
+| TK02-R05  | Saya mudah mengingat angka atau statistik           | J3_P40, J5_P11         | 0.6 |
+| TK02-R06  | Saya suka sesuatu yang sistematis dan teratur       | J3_P20, J3_P10         | 0.6 |
+| TK02-R07  | Saya sering mengajukan pertanyaan sebab-akibat      | J4_C004                | 0.4 |
+| TK02-R08  | Saya senang bekerja dengan data atau angka          | J5_P12                 | 0.4 |
+| TK02-R09  | Saya tertarik mempelajari komputer atau pemrograman | J5_P13                 | 0.4 |
+| TK02-R10  | Saya berpikir dengan mempertimbangkan konsekuensi   | J3_P32                 | 0.4 |
 
 ---
 
@@ -200,17 +200,16 @@ Formula kombinasi CF (sequential):
 
 ## Ringkasan Jumlah Rule per Tipe Kecerdasan
 
-| Kode | Tipe Kecerdasan   | Jumlah Rule |
-|------|-------------------|-------------|
-| TK01 | Linguistik        | 10          |
-| TK02 | Logis-Matematis   | 10          |
-| TK03 | Kinestetik        | 10          |
-| TK04 | Visual-Spasial    | 10          |
-| TK05 | Musikal           | 10          |
-| TK06 | Intrapersonal     | 10          |
-| TK07 | Interpersonal     | 10          |
-| TK08 | Naturalis         | 7           |
-| TK09 | Eksistensial      | 9           |
-| **Total** |               | **86**      |
-| C025 | Senang mengikuti kegiatan keagamaan |
-| C026 | Taat beribadah dan cepat menghafal ayat kitab suci |
+| Kode      | Tipe Kecerdasan                                    | Jumlah Rule |
+| -----------| ----------------------------------------------------| -------------|
+| TK01      | Linguistik                                         | 10          |
+| TK02      | Logis-Matematis                                    | 10          |
+| TK03      | Kinestetik                                         | 10          |
+| TK04      | Visual-Spasial                                     | 10          |
+| TK05      | Musikal                                            | 10          |
+| TK06      | Intrapersonal                                      | 10          |
+| TK07      | Interpersonal                                      | 10          |
+| TK08      | Naturalis                                          | 7           |
+| TK09      | Eksistensial                                       | 9           |
+| **Total** |                                                    | **86**      |
+
