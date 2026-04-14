@@ -1,74 +1,11 @@
-📊 Profil Kecerdasan Majemuk
-Skor CF Semua Tipe
-Eksistensial
+[Error mengambil feedback GPT: No endpoints found for qwen/qwen3.6-plus:free.]
 
-100.0%
 
-CF = 0.9999
+🧪 Testing OpenRouter — model: qwen/qwen3.6-plus:free
 
-Intrapersonal
+❌ Error: No endpoints found for qwen/qwen3.6-plus:free.
 
-100.0%
-
-CF = 0.9998
-
-Interpersonal
-
-100.0%
-
-CF = 0.9998
-
-Musikal
-
-100.0%
-
-CF = 0.9996
-
-Linguistik
-
-99.9%
-
-CF = 0.9993
-
-Logis-Matematis
-
-99.7%
-
-CF = 0.9970
-
-Kinestetik
-
-99.2%
-
-CF = 0.9923
-
-Visual-Spasial
-
-99.1%
-
-CF = 0.9908
-
-Naturalis
-
-97.6%
-
-CF = 0.9756
-
-🏆 Kecerdasan Dominan
-🥇 Eksistensial
-
-100.0%
-
-CF = 0.9999
-
-🥈 Intrapersonal
-
-100.0%
-
-CF = 0.9998
-
-🥉 Interpersonal
-
-100.0%
-
-CF = 0.9998
+Troubleshooting:
+1. Pastikan langchain-openrouter sudah terinstall: pip install langchain-openrouter
+2. Cek OPENROUTER_API_KEY di file .env
+3. Verify model name valid di https://openrouter.ai/models
