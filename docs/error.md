@@ -1,11 +1,5 @@
-[Error mengambil feedback GPT: No endpoints found for qwen/qwen3.6-plus:free.]
+💬 Feedback Personal
+✅
+Feedback dipersonalisasi — Jurusan: Teknik Informatika | Minat karir: Data analist dan peneliti | Tantangan: saya sulit belajar jika berkeompok karna ada distraksi daari luar sehingga saa lebih suka sendiri dana fokus
 
-
-🧪 Testing OpenRouter — model: qwen/qwen3.6-plus:free
-
-❌ Error: No endpoints found for qwen/qwen3.6-plus:free.
-
-Troubleshooting:
-1. Pastikan langchain-openrouter sudah terinstall: pip install langchain-openrouter
-2. Cek OPENROUTER_API_KEY di file .env
-3. Verify model name valid di https://openrouter.ai/models
+[Error mengambil feedback GPT: Response validation failed: 6 validation errors for Unmarshaller body.id Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing body.choices Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing body.created Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing body.model Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing body.object Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing body.system_fingerprint Field required [type=missing, input_value={'error': {'message': 'Pr...ed error', 'code': 524}}, input_type=dict] For further information visit https://errors.pydantic.dev/2.12/v/missing]

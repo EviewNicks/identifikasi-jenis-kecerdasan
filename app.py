@@ -250,7 +250,8 @@ elif st.session_state.step == 7:
 
     with chart_col:
         labels = [INTELLIGENCE_TYPES[k] for k in scores]
-        values = [scores[k] * 100 for k in scores]
+        # Konversi CF [-1,1] → persentase [0,100] untuk radar chart
+        values = [round((scores[k] + 1) / 2 * 100, 1) for k in scores]
         labels_closed = labels + [labels[0]]
         values_closed = values + [values[0]]
 
@@ -274,12 +275,14 @@ elif st.session_state.step == 7:
         st.subheader("Skor CF Semua Tipe")
         for tk_code, score in scores.items():
             name = INTELLIGENCE_TYPES[tk_code]
-            pct = score * 100
+            # Konversi CF [-1,1] → persentase [0,100]
+            pct = round((score + 1) / 2 * 100, 1)
+            delta_color = "normal" if score > 0 else ("inverse" if score < 0 else "off")
             st.metric(
                 label=name,
                 value=f"{pct:.1f}%",
-                delta=f"CF = {score:.4f}",
-                delta_color="off",
+                delta=f"CF = {score:+.4f}",
+                delta_color=delta_color,
             )
 
     # ── Top-3 dominan ────────────────────────────────────────
@@ -317,7 +320,17 @@ elif st.session_state.step == 7:
     else:
         st.info("ℹ️ Konteks tidak diisi — feedback berdasarkan profil CF dan deskripsi diri.")
 
-    st.markdown(feedback)
+    # Tombol retry jika feedback gagal
+    feedback_failed = feedback.startswith("⚠️") or feedback.startswith("[Error")
+    if feedback_failed:
+        st.warning("Feedback GPT gagal dimuat. Klik tombol di bawah untuk mencoba lagi.")
+        if st.button("🔄 Coba Lagi Feedback GPT", type="primary"):
+            with st.spinner("💬 Menghasilkan ulang feedback..."):
+                new_feedback = get_gpt_feedback(dominant, r["free_text"], context)
+            st.session_state.result["feedback"] = new_feedback
+            st.rerun()
+    else:
+        st.markdown(feedback)
 
     # ── Explanation Facility ─────────────────────────────────
     st.divider()
@@ -330,7 +343,7 @@ elif st.session_state.step == 7:
 
             rows = []
             for rule in RULES[tk_code]:
-                likert = answers.get(rule["id"], 1)
+                likert = answers.get(rule["id"], 3)
                 cf_user = likert_to_cf_user(likert)
                 cf_evidence = round(rule["cf"] * cf_user, 4)
                 rows.append({
@@ -340,7 +353,7 @@ elif st.session_state.step == 7:
                     "CF Rule": rule["cf"],
                     "CF User": round(cf_user, 4),
                     "CF Evidence": cf_evidence,
-                    "Aktif": "✓" if cf_evidence > 0 else "–",
+                    "Status": "✓ Mendukung" if cf_evidence > 0 else ("✗ Menentang" if cf_evidence < 0 else "– Netral"),
                 })
 
             df = pd.DataFrame(rows)
@@ -350,7 +363,7 @@ elif st.session_state.step == 7:
                 hide_index=True,
                 column_config={
                     "Pernyataan": st.column_config.TextColumn(width="large"),
-                    "Aktif": st.column_config.TextColumn(width="small"),
+                    "Status": st.column_config.TextColumn(width="medium"),
                 },
             )
             st.divider()
